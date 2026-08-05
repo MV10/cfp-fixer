@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "CFP Fixer",
+  "version": "1.0.0",
+  "description": "Minor, user-configurable enhancements for citizenfreepress.com: restore rewritten link domains and prefix links with site favicons.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "favicon",
+    "contentSettings"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://citizenfreepress.com/*", "*://www.citizenfreepress.com/*"],
+      "js": ["src/defaults.js", "src/refresh.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://citizenfreepress.com/*", "*://www.citizenfreepress.com/*"],
+      "js": ["src/defaults.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["_favicon/*"],
+      "matches": ["*://citizenfreepress.com/*", "*://www.citizenfreepress.com/*"]
+    }
+  ],
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "CFP Fixer settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

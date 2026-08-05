@@ -1,0 +1,14 @@
+/* Favicon injected before each headline link. Sized to sit on the text
+ * baseline without disturbing the tight column layout. */
+img.cfp-favicon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  vertical-align: -3px;
+  /* Keep icons from being stretched by the site's img rules. */
+  max-width: 16px !important;
+  max-height: 16px !important;
+  border: 0 !important;
+  background: transparent !important;
+}

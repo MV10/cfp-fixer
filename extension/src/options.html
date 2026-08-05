@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CFP Fixer — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>CFP Fixer</h1>
+      <p class="sub">Enhancements for CitizenFreePress.com.</p>
+
+      <!-- Domain Restoration -->
+      <section class="card">
+        <header class="card-head">
+          <label class="switch">
+            <input type="checkbox" id="domainRestore-enabled" />
+            <span class="slider"></span>
+          </label>
+          <div>
+            <h2>Domain restoration list</h2>
+            <p class="desc">
+              Replace website domains in links. Paths are preserved, so <code>xcancel.com/user/status/123</code> becomes <code>x.com/user/status/123</code>.
+            </p>
+          </div>
+        </header>
+
+        <div class="card-body" id="rules-body">
+          <div class="rules-head">
+            <span>Replace this domain</span>
+            <span></span>
+            <span>With this domain</span>
+            <span></span>
+          </div>
+          <div id="rules"></div>
+          <button type="button" id="add-rule" class="ghost">+ Add rule</button>
+        </div>
+      </section>
+
+      <!-- Favicons -->
+      <section class="card">
+        <header class="card-head">
+          <label class="switch">
+            <input type="checkbox" id="favicons-enabled" />
+            <span class="slider"></span>
+          </label>
+          <div>
+            <h2>Favicon prefixes</h2>
+            <p class="desc">
+              Show each linked site's icon before its headline. Icons come from your browser's own favicon cache (no external server requests are used). Sites you have never visited show a generic icon.
+            </p>
+          </div>
+        </header>
+      </section>
+
+      <!-- Refresh Control -->
+      <section class="card">
+        <header class="card-head">
+          <label class="switch">
+            <input type="checkbox" id="refresh-enabled" />
+            <span class="slider"></span>
+          </label>
+          <div>
+            <h2>Auto-refresh control</h2>
+            <p class="desc">
+              Replace the site's built-in page reload with your own interval.
+              The site reloads itself every <strong>90</strong> seconds; set your
+              own value below, or <strong>0</strong> to stop auto-refreshing
+              entirely. When this is off, the site's own refresh is left alone.
+            </p>
+            <div class="field">
+              <label for="refresh-interval">Reload every</label>
+              <input type="number" id="refresh-interval" min="0" max="86400" step="1" inputmode="numeric" />
+              <span class="unit">seconds (0 = never)</span>
+            </div>
+
+            <div id="js-warning" class="warning" hidden>
+              <span class="warning-icon" aria-hidden="true">⚠</span>
+              <div class="warning-body">
+                <strong>JavaScript is turned off for citizenfreepress.com.</strong>
+                This feature can't run without it (the domain and icon features
+                are unaffected). Turn JavaScript on for the site, then reload any
+                open CFP tab.
+                <div class="warning-actions">
+                  <button type="button" id="js-fix" class="ghost">Allow JavaScript for the site</button>
+                  <span id="js-fixed" class="status" hidden>Enabled — reload your CFP tab to apply.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+      </section>
+
+      <div class="footer-bar">
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+        <button type="button" id="reset" class="ghost">Reset to defaults</button>
+      </div>
+    </main>
+
+    <template id="rule-row">
+      <div class="rule">
+        <input type="text" class="from" placeholder="xcancel.com" spellcheck="false" />
+        <span class="arrow">&gt;&gt;&gt;</span>
+        <input type="text" class="to" placeholder="x.com" spellcheck="false" />
+        <button type="button" class="remove" title="Remove rule" aria-label="Remove rule">✕</button>
+      </div>
+    </template>
+
+    <script src="defaults.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
