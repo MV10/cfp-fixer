@@ -1,6 +1,10 @@
 # CFP Fixer
 
-A simple Chrome extension to apply user-configurable tweaks to _CitizenFreePress.com_.
+A simple Chromium browser extension to apply user-configurable tweaks to _CitizenFreePress.com_.
+
+Works with all Chromium-based browsers (Brave, Edge, Chrome, etc.)
+
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/cfp-fixer/ohjnpfgnbmllhbnliobomghcoplbdnno).
 
 ## Features
 
